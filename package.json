@@ -1,0 +1,11 @@
+{
+  "name": "valley-fuel",
+  "version": "1.0.0",
+  "description": "Valley Fuel — Mohave Valley boat fuel delivery app",
+  "private": true,
+  "scripts": {
+    "backend": "cd backend && npm run dev",
+    "install:backend": "cd backend && npm install",
+    "install:all": "npm run install:backend"
+  }
+}

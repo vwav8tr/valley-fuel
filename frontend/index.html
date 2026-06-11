@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valley Fuel — Mohave Valley Boat Fuel Delivery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">
+      <div class="logo-icon">⛵</div>
+      Valley<em>Fuel</em>
+    </div>
+    <div class="nav-center">Mohave Valley · Lake Havasu · Bullhead City</div>
+    <ul>
+      <li><a href="#" class="active">Dashboard</a></li>
+      <li><a href="#">My Boats</a></li>
+      <li><a href="#">Orders</a></li>
+    </ul>
+    <button class="nav-btn">Order Fuel</button>
+  </nav>
+
+  <!-- HERO BAND -->
+  <div class="hero-band">
+    <div class="hero-text">
+      <h1>Fuel delivered to your boat — at the dock or launch ramp.</h1>
+      <p>Ethanol-free fuel available. Serving Lake Mohave, Lake Havasu &amp; the Colorado River corridor.</p>
+    </div>
+    <div class="hero-badges">
+      <div class="hero-badge"><span class="dot"></span> Delivering Now</div>
+      <div class="hero-badge">⛽ Ethanol-Free In Stock</div>
+      <div class="hero-badge" id="weather-badge">🌡 Loading...</div>
+    </div>
+  </div>
+
+  <!-- APP SHELL -->
+  <div class="shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-label">My Boats</div>
+      <div class="boat-list" id="boat-list">
+        <!-- Populated by app.js -->
+      </div>
+      <button class="add-boat-btn" id="add-boat-btn">+ Add a boat</button>
+
+      <!-- Lake Conditions -->
+      <div class="conditions">
+        <div class="cond-title">Lake Conditions</div>
+        <div class="cond-row"><span class="cl">Water Temp</span><span class="cv" id="cond-water-temp">—</span></div>
+        <div class="cond-row"><span class="cl">Wind</span><span class="cv" id="cond-wind">—</span></div>
+        <div class="cond-row"><span class="cl">Visibility</span><span class="cv" id="cond-visibility">—</span></div>
+        <div class="cond-row"><span class="cl">Wave Height</span><span class="cv" id="cond-waves">—</span></div>
+        <div class="cond-row"><span class="cl">Delivery Access</span><span class="cv" id="cond-access">—</span></div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <!-- Stats -->
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-label">This Season</div>
+          <div class="stat-value" id="stat-season-gal">— <span class="stat-unit">gal</span></div>
+          <div class="stat-sub" id="stat-season-delta">Loading...</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Ethanol-Free Rate</div>
+          <div class="stat-value" id="stat-ef-rate">—<span class="stat-unit">/gal</span></div>
+          <div class="stat-sub warn" id="stat-ef-delta">Loading...</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Boats Registered</div>
+          <div class="stat-value" id="stat-boats">—</div>
+          <div class="stat-sub warn" id="stat-boats-sub">Loading...</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Est. Arrival</div>
+          <div class="stat-value" id="stat-eta">— <span class="stat-unit">min</span></div>
+          <div class="stat-sub">ASAP order, today</div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs">
+        <button class="tab active" data-tab="order">Order Fuel</button>
+        <button class="tab" data-tab="history">Order History</button>
+      </div>
+
+      <!-- ORDER TAB -->
+      <div id="tab-order" class="tab-content">
+        <div class="order-grid">
+
+          <div class="order-form-col">
+
+            <!-- Step 1 -->
+            <div class="card">
+              <div class="card-title"><span class="num">1</span> Boat &amp; Delivery Location</div>
+              <div class="fg-grid">
+                <div class="fg">
+                  <label for="sel-boat">Boat</label>
+                  <select id="sel-boat">
+                    <!-- Populated by app.js -->
+                  </select>
+                </div>
+                <div class="fg">
+                  <label for="sel-contact">Owner / Contact</label>
+                  <input type="text" id="sel-contact" placeholder="Name · phone" />
+                </div>
+              </div>
+
+              <div class="loc-section">
+                <div class="fg" style="margin-bottom:10px"><label>Deliver To</label></div>
+                <div class="loc-opts" id="loc-opts">
+                  <div class="loc-opt active" data-loc="slip">
+                    <div class="lo-label">⚓ Slip / Dock</div>
+                    <div class="lo-sub">Marina or private dock</div>
+                  </div>
+                  <div class="loc-opt" data-loc="ramp">
+                    <div class="lo-label">🚗 Launch Ramp</div>
+                    <div class="lo-sub">Before you put in</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="fg-grid" style="margin-top:14px">
+                <div class="fg">
+                  <label for="sel-marina">Marina / Location</label>
+                  <select id="sel-marina">
+                    <option value="havasu-landing">Havasu Landing Marina</option>
+                    <option value="lake-mohave">Lake Mohave Marina</option>
+                    <option value="rotary-ramp">Rotary Community Park Ramp</option>
+                    <option value="cattail-cove">Cattail Cove State Park</option>
+                    <option value="other">Other / Custom</option>
+                  </select>
+                </div>
+                <div class="fg">
+                  <label for="inp-slip">Slip #</label>
+                  <input type="text" id="inp-slip" placeholder="e.g. Slip 14A" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="card">
+              <div class="card-title"><span class="num">2</span> Fuel Type &amp; Quantity</div>
+              <div class="fg-grid">
+                <div class="fg fg-full">
+                  <label>Fuel Type</label>
+                  <div class="fuel-pills" id="fuel-pills">
+                    <div class="fuel-pill active" data-rate="5.89" data-name="Ethanol-Free 90">
+                      <div class="fp-rec">Recommended</div>
+                      <div class="fp-name">Ethanol-Free</div>
+                      <div class="fp-desc">90 octane, no ethanol</div>
+                      <div class="fp-price">$5.89/gal</div>
+                    </div>
+                    <div class="fuel-pill" data-rate="4.99" data-name="87 Unleaded">
+                      <div class="fp-name">87 Unleaded</div>
+                      <div class="fp-desc">Regular unleaded</div>
+                      <div class="fp-price">$4.99/gal</div>
+                    </div>
+                    <div class="fuel-pill" data-rate="5.29" data-name="90 Mid-Grade">
+                      <div class="fp-name">90 Mid-Grade</div>
+                      <div class="fp-desc">Mid-grade unleaded</div>
+                      <div class="fp-price">$5.29/gal</div>
+                    </div>
+                    <div class="fuel-pill" data-rate="5.59" data-name="93 Premium">
+                      <div class="fp-name">93 Premium</div>
+                      <div class="fp-desc">High performance</div>
+                      <div class="fp-price">$5.59/gal</div>
+                    </div>
+                  </div>
+                  <div class="ethanol-note" id="ethanol-note">
+                    ✓ <strong>Ethanol-free fuel protects your marine engine.</strong>
+                    Ethanol absorbs water and can damage fuel systems, carburetors, and fiberglass tanks —
+                    especially in boats that sit between uses. Most manufacturers recommend ethanol-free for marine engines.
+                  </div>
+                </div>
+                <div class="fg">
+                  <label for="inp-qty">Quantity</label>
+                  <div class="with-unit">
+                    <input type="number" id="inp-qty" value="40" min="5" max="300" />
+                    <span class="unit-label">GAL</span>
+                  </div>
+                </div>
+                <div class="fg">
+                  <label for="sel-fill">Fill Option</label>
+                  <select id="sel-fill">
+                    <option value="">Specific quantity</option>
+                    <option value="60">Fill to full</option>
+                    <option value="45">Fill to 75%</option>
+                    <option value="30">Fill to 50%</option>
+                  </select>
+                </div>
+                <div class="fg">
+                  <label for="sel-oil">Engine Oil Add-on</label>
+                  <select id="sel-oil">
+                    <option value="">No thanks</option>
+                    <option value="2stroke">2-stroke oil mix</option>
+                    <option value="4stroke">4-stroke quart (Marine)</option>
+                  </select>
+                </div>
+                <div class="fg">
+                  <label for="sel-billing">Billing</label>
+                  <select id="sel-billing">
+                    <option value="card">Credit Card ···· 4821</option>
+                    <option value="applepay">Apple Pay</option>
+                    <option value="account">Account on File</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="card">
+              <div class="card-title"><span class="num">3</span> Delivery Window</div>
+              <div class="sched-opts" id="sched-opts">
+                <div class="sched-opt active" data-sched="asap">
+                  <div class="so-tag">Fastest</div>
+                  <div class="so-label">ASAP</div>
+                  <div class="so-sub">~35 min ETA</div>
+                </div>
+                <div class="sched-opt" data-sched="afternoon">
+                  <div class="so-label">This Afternoon</div>
+                  <div class="so-sub">12 PM – 4 PM</div>
+                </div>
+                <div class="sched-opt" data-sched="scheduled">
+                  <div class="so-label">Pick a Time</div>
+                  <div class="so-sub">Schedule ahead</div>
+                </div>
+              </div>
+              <div style="margin-top:12px">
+                <div class="fg">
+                  <label for="inp-notes">Notes for Driver</label>
+                  <textarea id="inp-notes" rows="2" placeholder="Gate code, which side of the dock…"></textarea>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- /order-form-col -->
+
+          <!-- SUMMARY -->
+          <div class="order-summary-col">
+            <div class="summary">
+              <div class="summary-title">Order Summary</div>
+              <div class="sum-rows">
+                <div class="sum-row"><span class="sl">Boat</span><span class="sv" id="sum-boat">—</span></div>
+                <div class="sum-row"><span class="sl">Deliver To</span><span class="sv" id="sum-loc">—</span></div>
+                <div class="sum-row"><span class="sl">Fuel</span><span class="sv" id="sum-fuel">Ethanol-Free 90</span></div>
+                <div class="sum-row"><span class="sl">Quantity</span><span class="sv" id="sum-qty">40 gal</span></div>
+                <div class="sum-row"><span class="sl">Rate</span><span class="sv" id="sum-rate">$5.89/gal</span></div>
+                <div class="sum-divider"></div>
+                <div class="sum-row"><span class="sl">Fuel Cost</span><span class="sv" id="sum-fuel-cost">$235.60</span></div>
+                <div class="sum-row"><span class="sl">Delivery Fee</span><span class="sv" id="sum-delivery-fee">$12.00</span></div>
+                <div class="sum-row"><span class="sl">Window</span><span class="sv" id="sum-window">ASAP</span></div>
+              </div>
+              <div class="sum-total">
+                <span class="tl">Total</span>
+                <span class="tv" id="sum-total">$247.60</span>
+              </div>
+              <button class="place-btn" id="place-btn">Place Order</button>
+              <div class="price-lock">
+                ✓ Price locked until <strong id="price-lock-time">5:30 PM</strong> today
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /order-grid -->
+      </div><!-- /tab-order -->
+
+      <!-- HISTORY TAB -->
+      <div id="tab-history" class="tab-content" style="display:none">
+        <div class="table-wrap">
+          <div class="th">
+            <span>Boat</span>
+            <span>Fuel / Qty</span>
+            <span>Location</span>
+            <span>Date</span>
+            <span>Total</span>
+            <span>Status</span>
+          </div>
+          <div id="order-history-body">
+            <!-- Populated by app.js -->
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div><!-- /shell -->
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+### Valley Fuel API — REST Client test file
+### Install "REST Client" extension in VS Code, then click "Send Request" above each block.
+
+@base = http://localhost:3001/api
+
+### Health check
+GET {{base}}/health
+
+###
+
+### Get all boats
+GET {{base}}/boats
+
+###
+
+### Add a boat
+POST {{base}}/boats
+Content-Type: application/json
+
+{
+  "name": "Sand Blaster",
+  "year": 2022,
+  "make": "Malibu",
+  "model": "Wakesetter 23 LSV",
+  "slip": "Slip 22C",
+  "ownerContact": "Jake Mercer · (928) 555-0199"
+}
+
+###
+
+### Delete a boat (replace id)
+DELETE {{base}}/boats/b2
+
+###
+
+### Get all orders
+GET {{base}}/orders
+
+###
+
+### Place an order
+POST {{base}}/orders
+Content-Type: application/json
+
+{
+  "boatId": "b1",
+  "boatName": "Desert Storm",
+  "boatDetail": "Mastercraft X22 · Slip 14A",
+  "fuelType": "Ethanol-Free 90",
+  "fuelRate": 5.89,
+  "quantity": 40,
+  "marina": "havasu-landing",
+  "slip": "Slip 14A",
+  "locType": "slip",
+  "schedule": "asap",
+  "oilAddon": "",
+  "billing": "card",
+  "notes": "Gate code is 1234",
+  "total": 247.60
+}
+
+###
+
+### Get fuel prices
+GET {{base}}/fuel-prices
+
+###
+
+### Get lake conditions
+GET {{base}}/conditions
+
+###
+
+### Get stats
+GET {{base}}/stats

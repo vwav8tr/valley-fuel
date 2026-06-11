@@ -1,0 +1,17 @@
+version: 1
+
+# Valley Fuel — AWS Amplify build configuration
+# Frontend: static HTML/CSS/JS (no build step needed)
+# Backend:  Node/Express deployed separately (Elastic Beanstalk, ECS, or Lambda)
+
+frontend:
+  phases:
+    build:
+      commands:
+        - echo "Static site — no build step required"
+  artifacts:
+    baseDirectory: frontend
+    files:
+      - '**/*'
+  cache:
+    paths: []
