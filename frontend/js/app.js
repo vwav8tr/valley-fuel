@@ -262,7 +262,6 @@ const MARINA_NAMES = {
   'havasu-landing': 'Havasu Landing Marina',
   'lake-mohave':    'Lake Mohave Marina',
   'rotary-ramp':    'Rotary Community Park',
-  'cattail-cove':   'Cattail Cove State Park',
   'other':          'Custom Location',
 };
 
