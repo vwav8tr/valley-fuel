@@ -6,7 +6,7 @@
 
 const API_BASE = window.location.hostname === 'localhost'
   ? 'http://localhost:3001/api'
-  : '/api'; // Amplify proxies /api → backend
+  : 'https://va-56cef187f84244c9973598c3f01fa600.ecs.us-west-2.on.aws/api';
 
 const Api = (() => {
 
