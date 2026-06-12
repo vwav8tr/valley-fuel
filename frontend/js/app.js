@@ -30,6 +30,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   bindPlaceOrder();
   bindAddBoat();
 
+  $('sel-marina').addEventListener('change', updateSummaryLoc);  // ADD
+  $('inp-slip').addEventListener('input', updateSummaryLoc);     // ADD
+
   await Promise.all([
     loadBoats(),
     loadOrders(),
@@ -160,8 +163,8 @@ function updateSummaryLoc() {
   $('sum-loc').textContent = slip ? `${marina} · ${slip}` : marina;
 }
 
-$('sel-marina')?.addEventListener('change', updateSummaryLoc);
-$('inp-slip')?.addEventListener('input', updateSummaryLoc);
+//$('sel-marina')?.addEventListener('change', updateSummaryLoc);
+//$('inp-slip')?.addEventListener('input', updateSummaryLoc);
 
 // ── Schedule options ───────────────────────────────────────────────────────
 function bindSchedOpts() {
