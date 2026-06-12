@@ -239,6 +239,8 @@ async function submitOrder() {
     btn.style.background = 'var(--green)';
     showToast('Order confirmed! Estimated arrival ~35 min.', 'success');
     await loadOrders();
+    const historyTab = document.querySelector('.tab[data-tab="history"]');
+    if (historyTab) historyTab.click();
   } catch (err) {
     showToast(err.message || 'Could not place order. Try again.', 'error');
     btn.textContent = 'Place Order';
@@ -250,6 +252,20 @@ async function submitOrder() {
       btn.style.background = '';
     }, 4000);
   }
+}
+
+// ── Marina name lookup ─────────────────────────────────────────────────────
+const MARINA_NAMES = {
+  'havasu-landing': 'Havasu Landing Marina',
+  'lake-mohave':    'Lake Mohave Marina',
+  'rotary-ramp':    'Rotary Community Park',
+  'cattail-cove':   'Cattail Cove State Park',
+  'other':          'Custom Location',
+};
+
+function formatLocation(o) {
+  const marina = MARINA_NAMES[o.marina] || o.marina || o.location || '—';
+  return o.slip ? `${marina} · ${o.slip}` : marina;
 }
 
 // ── Order history ──────────────────────────────────────────────────────────
@@ -272,7 +288,7 @@ function renderOrderHistory() {
     <div class="tr">
       <div><div class="tr-name">${o.boatName}</div><div class="tr-sub">${o.boatDetail || ''}</div></div>
       <div>${o.fuelType} · ${o.quantity} gal</div>
-      <div style="font-size:12px;color:var(--muted)">${o.location}</div>
+      <div style="font-size:12px;color:var(--muted)">${formatLocation(o)}</div>
       <div style="font-size:12px">${o.date}</div>
       <div style="font-weight:600">$${Number(o.total).toFixed(2)}</div>
       <div><span class="pill p-${o.status}">${o.status.charAt(0).toUpperCase() + o.status.slice(1)}</span></div>
